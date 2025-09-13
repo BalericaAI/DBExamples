@@ -1,0 +1,48 @@
+module "cluster" {
+  source  = "terraform-aws-modules/rds-aurora/aws"
+
+  name           = "bogata-wedding-database-family"
+  # For studentes, you need to change this value to the name you want for the Database
+
+  engine         = "aurora-postgresql"
+  engine_version = "16.6"
+#You need to find the current version
+
+  instance_class = "db.r6g.large"
+#You need to verify your instance Class and change here
+
+  instances = {
+    one = {}
+    2 = {
+      instance_class = "db.r6g.2xlarge"
+    }
+  }
+#Your instance class here @ line 17 needs to be the same as above line 11
+
+  vpc_id               = "vpc-08a6c3eeab705aa34"
+#You need to find your vpc ID
+
+  db_subnet_group_name = "db-subnet-group"
+#You need to change this
+
+  security_group_rules = {
+    ex1_ingress = {
+      cidr_blocks = ["172.31.0.0/16"]
+    }
+    ex1_ingress = {
+      source_security_group_id = "sg-00d25520d908d75b0"
+    }
+  }
+#You need to change line 30 and line 33
+
+  storage_encrypted   = true
+  apply_immediately   = true
+  monitoring_interval = 10
+
+  enabled_cloudwatch_logs_exports = ["postgresql"]
+
+  tags = {
+    Environment = "dev"
+    Terraform   = "true"
+  }
+}
